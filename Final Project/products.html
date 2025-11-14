@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Products | Admin Panel</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrapper d-flex">
+    <!-- Sidebar -->
+    <nav id="sidebar">
+      <div class="sidebar-header text-center py-3 bg-dark text-white">
+        <h4>Admin Panel</h4>
+      </div>
+      <ul class="list-unstyled components">
+        <li><a href="dashboard.html"><i class="fa-solid fa-gauge"></i> Dashboard</a></li>
+        <li><a href="users.html"><i class="fa-solid fa-users"></i> Users</a></li>
+        <li><a href="orders.html"><i class="fa-solid fa-cart-shopping"></i> Orders</a></li>
+        <li><a href="products.html" class="active"><i class="fa-solid fa-box"></i> Products</a></li>
+        <li><a href="#" id="logoutBtn"><i class="fa-solid fa-right-from-bracket"></i> Logout</a></li>
+      </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <div id="content" class="p-4 w-100">
+      <div class="topbar d-flex justify-content-between align-items-center mb-4">
+        <h3>Products</h3>
+        <button class="btn btn-danger btn-sm" id="logoutBtnTop">Logout</button>
+      </div>
+
+      <div class="card p-4">
+        <div class="d-flex justify-content-between mb-3">
+          <h5>Product Inventory</h5>
+          <button class="btn btn-primary btn-sm" id="addProductBtn">Add Product</button>
+        </div>
+
+        <table class="table table-bordered table-striped">
+          <thead class="table-dark">
+            <tr>
+              <th>#</th>
+              <th>Product Name</th>
+              <th>Category</th>
+              <th>Price</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="productTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    let products = JSON.parse(localStorage.getItem("products")) || [
+      { name: "Cappuccino", category: "Coffee", price: "₹150" },
+      { name: "Latte", category: "Coffee", price: "₹180" },
+      { name: "Chocolate Donut", category: "Snack", price: "₹90" },
+    ];
+
+    const productTable = document.getElementById("productTableBody");
+    const addProductBtn = document.getElementById("addProductBtn");
+
+    function renderProducts() {
+      productTable.innerHTML = "";
+      products.forEach((p, i) => {
+        productTable.innerHTML += `
+          <tr>
+            <td>${i + 1}</td>
+            <td>${p.name}</td>
+            <td>${p.category}</td>
+            <td>${p.price}</td>
+            <td><button class="btn btn-danger btn-sm" onclick="deleteProduct(${i})">Delete</button></td>
+          </tr>`;
+      });
+      localStorage.setItem("products", JSON.stringify(products));
+    }
+
+    function deleteProduct(index) {
+      products.splice(index, 1);
+      renderProducts();
+    }
+
+    addProductBtn.addEventListener("click", () => {
+      const name = prompt("Enter product name:");
+      const category = prompt("Enter category:");
+      const price = prompt("Enter price (₹):");
+      if (name && category && price) {
+        products.push({ name, category, price });
+        renderProducts();
+      } else {
+        alert("All fields are required!");
+      }
+    });
+
+    renderProducts();
+  </script>
+</body>
+</html>
